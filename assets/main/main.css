@@ -162,6 +162,7 @@ div#submenu {
 #spotify p {
   color: color-mix(in srgb, var(--album-color), rgb(193, 191, 219) 30%);
   line-height: 18px;
+  padding-right: 20px;
 }
 
 #spotify span.darker {
