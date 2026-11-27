@@ -1,7 +1,8 @@
-encore.gen.go
-encore.gen.cue
-/.encore
-/encore.gen
-.DS_Store
-.vscode
 node_modules/
+.svelte-kit/
+build/
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/

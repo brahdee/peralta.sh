@@ -1,0 +1,11 @@
+html,
+body {
+  background-color: black;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-family: "Roboto Mono", monospace;
+}

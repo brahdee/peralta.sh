@@ -1,5 +1,4 @@
-
-name: Deploy Encore app
+name: Deploy SvelteKit app
 
 on:
   push:
@@ -18,18 +17,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Install Encore
-        run: |
-          curl -L https://encore.dev/install.sh | bash
-
       - name: Log in to GitHub Container Registry
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io \
             -u "${{ github.actor }}" --password-stdin
 
       - name: Build Docker image
-        run: |
-          ~/.encore/bin/encore build docker --config=infra-config.json peralta-sh
+        run: docker build -t peralta-sh .
 
       - name: Tag Docker image
         run: |
@@ -54,6 +48,7 @@ jobs:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
+
       - name: Deploy to server
         env:
           SERVER_HOST: ${{ secrets.SERVER_HOST }}
@@ -62,7 +57,7 @@ jobs:
         run: |
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-    
+
           printf '%s\n' "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
 
@@ -76,4 +71,3 @@ jobs:
             docker compose pull &&
             docker compose up -d --remove-orphans &&
             docker image prune -f'
-

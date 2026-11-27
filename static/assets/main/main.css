@@ -4,18 +4,7 @@
   initial-value: rgb(43, 43, 44);
 }
 
-html,
 body {
-  background-color: black;
-  width: 100%;
-  min-height: 100vh;
-  margin: 0;
-}
-
-body {
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-
   background: linear-gradient(
     black 60%,
     color-mix(in srgb, var(--album-color) 10%, black) 100%
@@ -23,7 +12,6 @@ body {
 
   transition: --album-color 1s ease-in-out;
 
-  font-family: "Roboto Mono", monospace;
   color: color-mix(in srgb, var(--album-color), white 70%);
 }
 
@@ -162,7 +150,6 @@ div#submenu {
 #spotify p {
   color: color-mix(in srgb, var(--album-color), rgb(193, 191, 219) 30%);
   line-height: 18px;
-  padding-right: 20px;
 }
 
 #spotify span.darker {
