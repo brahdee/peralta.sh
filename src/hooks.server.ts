@@ -11,7 +11,7 @@ export const handle: Handle = async ({ event, resolve }) => {
         const suffix = pathname.slice("/gallery".length);
 
         redirect(
-            302,
+            301,
             `https://photos.peralta.sh${suffix || "/"}${search}`,
             { external: true }
         );
