@@ -132,7 +132,55 @@
       ↓ show all photos ↓
     </button>
   </div>
+</div>
 
+<div id="info" class="hidden">
+  <div id="container">
+    <img src="https://cdn2.peralta.sh/DSCF9549.webp" alt="leaves" />
+    <div class="bio">
+      <p class="info-subheading">"...who are you?"</p>
+      <p class="info-body">
+        I'm a hobbyist photographer from NYC. I mostly do photography for fun,
+        but sometimes I also do it professionally.
+      </p>
+      <p class="info-body">
+        This website was <a href="https://github.com/brahdee/peralta.sh"
+          >made from scratch</a
+        > &amp; photos are uploaded in no particular order.
+      </p>
+      <p class="info-body">
+        If you want to reach out to me for anything (or if you want to pay
+        me??!!!), you can <a href="https://www.instagram.com/wherethecultureis"
+          >text me on instagram</a
+        >
+        or otherwise just <a href="mailto:braddy@peralta.sh">email me</a>.
+      </p>
+    </div>
+    <div id="info-sep"></div>
+    <div>
+      <p class="info-subheading">"what do you use?"</p>
+      <p>
+        <span>&bull;</span>&nbsp; Fujifilm XT-5 &nbsp;<span>w/</span>
+        16-80mm f/4 lens &nbsp;<span>(digital)</span>
+      </p>
+      <p>
+        <span>&bull;</span>&nbsp; Pentax K1000 &nbsp;<span>w/</span> 50mm lens
+        &nbsp;<span>(film)</span>
+      </p>
+    </div>
+    <div id="info-sep"></div>
+    <div>
+      <p class="info-subheading">"how long have you been shooting?"</p>
+      <p class="info-body">
+        I've never shot anything before because that seems a little scary. But I
+        have been taking photos for about 6 years recreationally and around 2
+        years "professionally."
+      </p>
+    </div>
+  </div>
+</div>
+
+<div id="footer">
   <div class="social">
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -154,37 +202,8 @@
       >
     </h3>
   </div>
+  <span>(c) braddy peralta 2025-2026</span>
 </div>
-
-<div id="info" class="hidden">
-  <div>
-    <div>
-      <p class="info-subheading">camera gear</p>
-      <p>
-        <span>&bull;</span> Fujifilm XT-5 <span>w/</span> 16-80mm f/4 lens
-        <span>(digital)</span>
-      </p>
-      <p>
-        <span>&bull;</span> Pentax K1000 <span>w/</span> 50mm lens
-        <span>(film)</span>
-      </p>
-    </div>
-    <hr />
-    <div class="bio">
-      <p>
-        I'm a hobbyist photographer based in NYC.<br /><br />
-        This website was
-        <a href="https://github.com/brahdee/peralta.sh">made from scratch</a>
-        &amp; photos are uploaded in no particular order.<br /><br />
-        If you want to reach me for anything, you can<br /><a
-          href="mailto:braddy@peralta.sh">email me</a
-        >.
-      </p>
-    </div>
-  </div>
-</div>
-
-<p id="copyright">(c) braddy peralta 2026</p>
 
 <div id="photo-viewer">
   <div id="photo-container">
