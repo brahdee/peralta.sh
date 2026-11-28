@@ -1,7 +1,7 @@
 html,
 body {
   font-family: "Georgia", serif;
-  background-color: rgb(4 4 4);
+  background-color: rgb(0, 0, 0);
   color: white;
   margin: 0;
 }
@@ -50,10 +50,11 @@ body {
 
 #menu button.active {
   border: 1px solid rgb(151, 151, 151);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 #menu button:hover {
-  border-color: white;
+  border-color: rgba(255, 255, 255, 0.7);
 }
 
 /* Header */
@@ -62,7 +63,7 @@ body {
   display: flex;
   justify-content: center;
   text-align: center;
-  min-height: 100dvh;
+  min-height: 100lvh;
   object-fit: cover;
   object-position: bottom;
   overflow: clip;
@@ -81,7 +82,7 @@ body {
 
 #featured {
   width: 100dvw;
-  height: 100dvh;
+  height: 100lvh;
   display: flex;
   flex-direction: row;
   position: absolute;
@@ -136,7 +137,7 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: left;
-  height: 100dvh;
+  height: 100lvh;
   text-shadow: 0 0 30px rgba(40, 2, 2, 0.619);
 }
 
@@ -172,33 +173,47 @@ body {
   #main-text #main-text-container {
     padding: 0;
     position: relative;
+    height: auto;
+    top: 100%;
+  }
+
+  #menu-container {
     height: 50px;
+    padding-bottom: 10px;
+    padding-top: 10px;
+    background: linear-gradient(hsla(0, 0%, 0%, 0.5), hsla(0, 0%, 0%, 0));
   }
 
   #menu {
-    justify-content: center;
+    justify-content: space-around;
     padding-left: 0;
   }
 
   #header-pic {
     display: flex;
     flex-direction: column;
+    height: 100lvh;
   }
 
   #header-pic > img {
-    min-width: 120dvh;
-    height: 100dvh;
+    width: 400%;
+    height: auto;
   }
 
   #header-pic #main-text {
     position: absolute;
     left: auto;
-    top: 110dvh;
+    top: 0;
     transform: none;
   }
 
+  #main-text {
+    width: 100%;
+  }
+
   #main-text h2 {
-    font-size: 8dvw;
+    font-size: 6dvw;
+    margin-top: 100px;
     text-align: center;
   }
 
@@ -210,9 +225,10 @@ body {
   #featured {
     flex-direction: column;
     position: absolute;
-    top: 0;
+    top: 12%;
     justify-content: center;
     align-items: center;
+    height: auto;
     margin-top: 0;
     margin-bottom: 0;
   }
@@ -221,14 +237,15 @@ body {
     width: 80%;
     height: 1px;
     background-color: rgba(255, 255, 255, 0.5);
-    margin: 10px;
+    margin: 4px;
   }
 
   #featured-info {
     display: flex;
     text-align: left;
     padding: 0;
-    line-height: 10px;
+    line-height: 6px;
+    font-size: 12px;
     flex-direction: row;
     justify-content: space-between;
     width: 80%;
@@ -244,7 +261,7 @@ body {
   }
 
   #featured > img {
-    margin-top: 20px;
+    margin-top: 10px;
     max-width: 80%;
   }
 }
@@ -396,24 +413,6 @@ h2.year {
   font-weight: lighter;
 }
 
-/* Copyright */
-
-#copyright {
-  font-family: "Courier New", Courier, monospace;
-  height: 70px;
-  box-sizing: border-box;
-  display: flex;
-  justify-content: center;
-  gap: 20%;
-  align-items: center;
-  margin: 0;
-  color: rgb(77, 77, 77);
-}
-
-#copyright span {
-  color: rgb(100, 100, 100);
-}
-
 /* Information tab */
 
 #info {
@@ -421,64 +420,67 @@ h2.year {
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: calc(100dvh - 70px);
-  box-sizing: border-box;
+  height: 100%;
 }
 
-#info > div {
-  width: 500px;
-  max-height: 100%;
-  box-sizing: border-box;
+#info img {
+  height: 200px;
+  object-fit: cover;
+  object-position: bottom;
+  margin-bottom: 20px;
+}
 
-  border: 1px solid rgb(32, 32, 32);
-  box-shadow: 0 0 35px rgb(12, 12, 12);
+#info-sep {
+  width: 80%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+#info #container {
+  width: 90dvw;
+  max-width: 500px;
 
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  padding: 20px;
   padding-bottom: 35px;
   padding-top: 30px;
+  margin-top: 15lvh;
   gap: 20px;
 
   animation: fadein 0.5s;
 }
 
-#info > div hr {
-  width: 85%;
-  border: 1px solid #202020;
-}
-
-#info > div > div {
-  width: 85%;
-}
-
-#info > div p {
+#info #container p {
   margin-top: 0;
   margin-bottom: 0;
   line-height: 30px;
+  font-size: 20px;
   color: rgb(220, 220, 220);
 }
 
-#info > div div.bio p {
-  font-size: 0.9rem;
-  text-align: center;
-  line-height: 20px;
+#info #container p {
+  font-size: 18px;
+  text-align: left;
 }
 
-#info > div p span {
+#info #container p span {
   color: rgb(86, 86, 86);
 }
 
-#info > div p.info-subheading {
-  font-size: 1.1rem;
-  color: rgb(237, 237, 237);
+#info #container p.info-subheading {
+  font-size: 20px !important;
+  color: rgb(158, 158, 158);
+  padding-bottom: 10px;
   font-style: italic;
 }
 
-#info a {
+#info #container p.info-body {
+  margin-top: 10px;
+}
+
+#info #container a {
   color: rgb(126, 171, 185);
 }
 
@@ -550,15 +552,13 @@ h2.year {
 
 div.social {
   padding-top: 20px;
-  padding-bottom: 0;
+  padding-bottom: 20px;
   margin-top: 20px;
-  margin-bottom: -40px;
   display: flex;
   flex-direction: row;
   width: auto;
   justify-content: center;
   align-items: center;
-  color: rgb(201, 201, 201);
 }
 
 div.social h3 {
@@ -566,13 +566,39 @@ div.social h3 {
 }
 
 div.social svg {
-  fill: rgb(201, 201, 201);
+  fill: white;
   vertical-align: middle;
+  opacity: 0.5;
 }
 
 div.social a {
   text-decoration: none;
-  color: rgb(201, 201, 201);
+  color: white;
+  opacity: 0.5;
+  transition: opacity 0.5s ease;
+}
+
+div.social a:hover {
+  opacity: 1;
+}
+
+/* Footer */
+
+#footer {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20%;
+  align-items: center;
+  margin: 0;
+  color: rgb(77, 77, 77);
+  margin-bottom: 20px;
+}
+
+#footer span {
+  font-family: "Courier New", Courier, monospace;
+  color: rgb(100, 100, 100);
 }
 
 /* Animations */
@@ -607,9 +633,21 @@ div.social a {
     width: auto;
   }
 
+  h2.year {
+    margin-top: 150px;
+  }
+
+  .gallery-grid img {
+    max-height: 300px;
+  }
+
   .gallery-grid {
     grid-template-columns: none;
     gap: 0;
+  }
+
+  #viewer-image {
+    max-width: 100vw;
   }
 
   #gallery-toggle {
@@ -617,18 +655,15 @@ div.social a {
   }
 
   #info {
-    height: calc(100dvh - 70px);
-    min-height: 0;
-    box-sizing: border-box;
+    height: auto;
   }
 
-  #info > div {
+  #info #container {
     box-shadow: none;
     border: none;
     max-height: 100%;
     padding: 10px;
     gap: 12px;
-    box-sizing: border-box;
   }
 
   #copyright {
