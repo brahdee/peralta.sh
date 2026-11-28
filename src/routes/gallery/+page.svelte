@@ -5,10 +5,34 @@
 
   let { data }: { data: PageData } = $props();
 
-  onMount(initGallery);
+  let headerImg: HTMLImageElement;
+  let featuredImg: HTMLImageElement;
+
+  let imagesLoaded = $state(false);
+
+  onMount(init);
+
+  function init() {
+    Promise.all([
+      headerImg.decode().catch(() => {}),
+      featuredImg.decode().catch(() => {}),
+    ]).then(() => {
+      imagesLoaded = true;
+    });
+
+    return initGallery();
+  }
 
   function handleOpenPhoto(event: MouseEvent): void {
     openPhoto(event.currentTarget as HTMLImageElement);
+  }
+
+  function getThumbnailUrl(original: string): string {
+    const url = new URL(original);
+
+    url.pathname = `/thumbnails${url.pathname.replace(/\.[^.]+$/, ".webp")}`;
+
+    return url.toString();
   }
 </script>
 
@@ -28,18 +52,36 @@
   </div>
 </div>
 
-<div id="gallery" class="shown">
+<div id="gallery" class:loaded={imagesLoaded} class="shown">
   <div id="header-pic">
-    <img src={data.mainphoto} alt="header pic" />
+    <img
+      src={data.mainphoto}
+      alt="header pic"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      bind:this={headerImg}
+    />
     <div id="featured">
-      <img src={data.featured} alt="featured pic" />
+      <div id="featured-info">
+        <p id="featured-extra">2026</p>
+        <p id="featured-title">Lighthouse</p>
+        <p id="featured-extra">Frankfurt, MI</p>
+      </div>
+      <div id="featured-sep"></div>
+      <img
+        src={data.featured}
+        alt="featured pic"
+        loading="eager"
+        decoding="async"
+        bind:this={featuredImg}
+      />
     </div>
     <div id="main-text">
       <div id="main-text-container">
-        <h2>where the culture is</h2>
+        <h2>[ where the culture is ]</h2>
         <div id="subheading">
-          <h4>hobbyist photography</h4>
-          <h4>based in nyc and raleigh</h4>
+          <h4>photography by braddy peralta</h4>
         </div>
       </div>
     </div>
@@ -48,29 +90,37 @@
   {#each data.photos as year}
     <h2 class="year">{year.year}</h2>
 
-    <div id="gallery-grid">
+    <div class="gallery-grid">
       {#each year.albums.digital as photo}
-        <div class="entry">
+        <div class="entry temp-hidden">
+          <span class="image-placeholder">...</span>
           <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
           <!-- svelte-ignore a11y_click_events_have_key_events -->
           <img
-            src={photo}
+            src={getThumbnailUrl(photo)}
+            data-full-src={photo}
             data-year={year.year}
             onclick={handleOpenPhoto}
             alt="pic"
+            loading="lazy"
+            decoding="async"
           />
         </div>
       {/each}
 
       {#each year.albums.film as photo}
-        <div class="entry">
+        <div class="entry temp-hidden">
+          <span class="image-placeholder">...</span>
           <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
           <!-- svelte-ignore a11y_click_events_have_key_events -->
           <img
-            src={photo}
+            src={getThumbnailUrl(photo)}
+            data-full-src={photo}
             data-year={year.year}
             onclick={handleOpenPhoto}
             alt="pic"
+            loading="lazy"
+            decoding="async"
           />
         </div>
       {/each}

@@ -4,8 +4,8 @@ import {
 } from '@aws-sdk/client-s3';
 import { R2_ACCESS_KEY, R2_SECRET_KEY, R2_URL } from '$app/env/private';
 
-const CDN_URL = 'https://cdn.peralta.sh';
-const BUCKET = 'easternmind-storage';
+const CDN_URL = process.env.CDN_ROOT_URL?.trim() || "https://cdn.peralta.sh";
+const BUCKET = process.env.R2_BUCKET_NAME?.trim() || "easternmind-storage";
 
 export type Year = {
   readonly year: number;
