@@ -149,6 +149,12 @@ body {
   margin-top: 0;
 }
 
+#location-svg {
+  width: 50px;
+  margin-bottom: -30px;
+  margin-top: -80px;
+}
+
 #main-text h2 span {
   text-shadow: none;
   font-size: 75%;
@@ -215,6 +221,13 @@ body {
     font-size: 6dvw;
     margin-top: 100px;
     text-align: center;
+  }
+
+  #location-svg {
+    width: auto;
+    height: 40px;
+    margin-top: 80px;
+    margin-bottom: -80px;
   }
 
   #main-text #subheading {

@@ -36,6 +36,28 @@
   }
 </script>
 
+<!-- Location pin by pixelbazaar
+Source: https://www.svgrepo.com/svg/513450/location-pin/
+License: CC Attribution — https://www.svgrepo.com/page/licensing/#CC%20Attribution
+Author/source link: https://www.pixelbazaar.com/goodie/responsive-icons
+ Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools  -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol
+    xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    version="1.0"
+    viewBox="0 0 64 64"
+    enable-background="new 0 0 64 64"
+    xml:space="preserve"
+    id="location-icon"
+  >
+    <path
+      fill="#FFFFFF"
+      d="M32,0C18.746,0,8,10.746,8,24c0,5.219,1.711,10.008,4.555,13.93c0.051,0.094,0.059,0.199,0.117,0.289l16,24  C29.414,63.332,30.664,64,32,64s2.586-0.668,3.328-1.781l16-24c0.059-0.09,0.066-0.195,0.117-0.289C54.289,34.008,56,29.219,56,24  C56,10.746,45.254,0,32,0z M32,32c-4.418,0-8-3.582-8-8s3.582-8,8-8s8,3.582,8,8S36.418,32,32,32z"
+    />
+  </symbol>
+</svg>
+
 <svelte:head>
   <title>peralta.sh - gallery</title>
   <link rel="stylesheet" href="/assets/gallery/main.css" />
@@ -79,7 +101,10 @@
     </div>
     <div id="main-text">
       <div id="main-text-container">
-        <h2>[ where the culture is ]</h2>
+        <svg aria-hidden="true" id="location-svg">
+          <use href="#location-icon" />
+        </svg>
+        <h2>where the culture is</h2>
         <div id="subheading">
           <h4>photography by braddy peralta</h4>
         </div>
