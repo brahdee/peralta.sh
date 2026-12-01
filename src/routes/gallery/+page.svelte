@@ -200,11 +200,11 @@ Author/source link: https://www.pixelbazaar.com/goodie/responsive-icons
       <p class="info-subheading">"what do you use?"</p>
       <p>
         <span>&bull;</span>&nbsp; Fujifilm XT-5 &nbsp;<span>w/</span>
-        16-80mm f/4 lens &nbsp;<span>(digital)</span>
+        16-80mm f/4 lens <span>(digital)</span>
       </p>
       <p>
-        <span>&bull;</span>&nbsp; Pentax K1000 &nbsp;<span>w/</span> 50mm lens
-        &nbsp;<span>(film)</span>
+        <span>&bull;</span>&nbsp; Pentax K1000 &nbsp;<span>w/</span> 50mm lens +
+        Portra 400 <span>(film)</span>
       </p>
     </div>
     <div id="info-sep"></div>
@@ -212,8 +212,8 @@ Author/source link: https://www.pixelbazaar.com/goodie/responsive-icons
       <p class="info-subheading">"how long have you been shooting?"</p>
       <p class="info-body">
         I've never shot anything before because that seems a little scary. But I
-        have been taking photos for about 6 years recreationally and around 2
-        years "professionally."
+        have been taking photos for about 7 years recreationally and around 2
+        years professionally.
       </p>
     </div>
   </div>
