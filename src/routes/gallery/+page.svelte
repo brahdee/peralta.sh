@@ -122,32 +122,11 @@ Author/source link: https://www.pixelbazaar.com/goodie/responsive-icons
     <h2 class="year">{year.year}</h2>
 
     <Masonry year={year.year} gap="2px" minColumnWidth="500px">
-      {#each year.albums.digital as photo}
+      {#each year.allPhotos as photo}
         <div class="entry temp-hidden">
           <span class="image-placeholder">...</span>
-          <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
           <!-- svelte-ignore a11y_click_events_have_key_events -->
-          <img
-            src={getThumbnailUrl(photo)}
-            data-full-src={photo}
-            data-year={year.year}
-            data-title={data.photoInfo?.[photo]?.title || "Untitled"}
-            data-note={data.photoInfo?.[photo]?.note || ""}
-            data-kind={data.photoInfo?.[photo]?.kind || ""}
-            data-location={data.photoInfo?.[photo]?.location || ""}
-            onclick={handleOpenPhoto}
-            alt={data.photoInfo?.[photo]?.title || "Photo"}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      {/each}
-
-      {#each year.albums.film as photo}
-        <div class="entry temp-hidden">
-          <span class="image-placeholder">...</span>
           <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-          <!-- svelte-ignore a11y_click_events_have_key_events -->
           <img
             src={getThumbnailUrl(photo)}
             data-full-src={photo}

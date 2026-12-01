@@ -14,10 +14,11 @@ export const load: PageServerLoad = async () => {
       year: number;
       kind: string;
       note: string | null;
+      created_at: Date | string;
     }>(`
-      SELECT object_key, title, location, year, kind, note
-      FROM photos
-    `)
+            SELECT object_key, title, location, year, kind, note, created_at
+            FROM photos
+        `)
   ]);
 
   const getPhotoUrl = (objectKey: string) =>
@@ -41,6 +42,25 @@ export const load: PageServerLoad = async () => {
     ])
   );
 
+  const photoTimestamps = new Map(
+    result.rows.map((record) => [
+      getPhotoUrl(record.object_key),
+      new Date(record.created_at).getTime()
+    ])
+  );
+
+  const orderedPhotos = photos.map((year) => ({
+    ...year,
+    allPhotos: [
+      ...year.albums.digital,
+      ...year.albums.film
+    ].sort(
+      (a, b) =>
+        (photoTimestamps.get(b) ?? 0) -
+        (photoTimestamps.get(a) ?? 0)
+    )
+  }));
+
   const featuredRecord = result.rows[
     Math.floor(Math.random() * result.rows.length)
   ];
@@ -56,7 +76,7 @@ export const load: PageServerLoad = async () => {
     : undefined;
 
   return {
-    photos,
+    photos: orderedPhotos,
     featured,
     photoInfo
   };
