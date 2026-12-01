@@ -272,3 +272,61 @@ export const POST: RequestHandler = async (event) => {
         throw error(500, "Photo upload failed. A filename number may have been skipped.");
     }
 };
+
+export const GET: RequestHandler = async () => {
+    const result = await db.query(
+        `SELECT
+            id::text AS id,
+            object_key,
+            title,
+            location,
+            year,
+            kind,
+            note
+         FROM photos
+         ORDER BY year DESC, object_key DESC`
+    );
+
+    return Response.json(result.rows);
+};
+
+export const DELETE: RequestHandler = async ({ request }) => {
+    const { id } = await request.json();
+
+    if (typeof id !== "string" || !/^\d+$/.test(id)) {
+        throw error(400, "Invalid photo ID");
+    }
+
+    const result = await db.query(
+        `SELECT object_key FROM photos WHERE id = $1`,
+        [id]
+    );
+
+    if (!result.rows.length) {
+        throw error(404, "Photo not found");
+    }
+
+    const objectKey = result.rows[0].object_key;
+    const thumbnailKey = `thumbnails/${objectKey.replace(/\.[^.]+$/, ".webp")}`;
+
+    try {
+        for (const key of [objectKey, thumbnailKey]) {
+            await getS3Client().send(
+                new DeleteObjectCommand({
+                    Bucket: R2_BUCKET_NAME,
+                    Key: key
+                })
+            );
+        }
+    } catch (cause) {
+        console.error("Failed to delete photo from bucket", cause);
+        throw error(500, "Failed to delete photo from storage");
+    }
+
+    await db.query(
+        `DELETE FROM photos WHERE id = $1`,
+        [id]
+    );
+
+    return Response.json({ success: true });
+};
