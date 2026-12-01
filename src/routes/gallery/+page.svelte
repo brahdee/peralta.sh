@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Masonry from "#lib/components/Masonry.svelte";
+
   import { onMount } from "svelte";
   import type { PageData } from "./$types";
   import { initGallery, openPhoto, openTab } from "#lib/gallery.ts";
@@ -119,7 +121,7 @@ Author/source link: https://www.pixelbazaar.com/goodie/responsive-icons
   {#each data.photos as year}
     <h2 class="year">{year.year}</h2>
 
-    <div class="gallery-grid" data-year={year.year}>
+    <Masonry year={year.year} gap="2px" minColumnWidth="500px">
       {#each year.albums.digital as photo}
         <div class="entry temp-hidden">
           <span class="image-placeholder">...</span>
@@ -132,6 +134,7 @@ Author/source link: https://www.pixelbazaar.com/goodie/responsive-icons
             data-title={data.photoInfo?.[photo]?.title || "Untitled"}
             data-note={data.photoInfo?.[photo]?.note || ""}
             data-kind={data.photoInfo?.[photo]?.kind || ""}
+            data-location={data.photoInfo?.[photo]?.location || ""}
             onclick={handleOpenPhoto}
             alt={data.photoInfo?.[photo]?.title || "Photo"}
             loading="lazy"
@@ -152,6 +155,7 @@ Author/source link: https://www.pixelbazaar.com/goodie/responsive-icons
             data-title={data.photoInfo?.[photo]?.title || "Untitled"}
             data-note={data.photoInfo?.[photo]?.note || ""}
             data-kind={data.photoInfo?.[photo]?.kind || ""}
+            data-location={data.photoInfo?.[photo]?.location || ""}
             onclick={handleOpenPhoto}
             alt={data.photoInfo?.[photo]?.title || "Photo"}
             loading="lazy"
@@ -159,7 +163,7 @@ Author/source link: https://www.pixelbazaar.com/goodie/responsive-icons
           />
         </div>
       {/each}
-    </div>
+    </Masonry>
 
     <div class="gallery-toggle-container">
       <button class="gallery-toggle" type="button" aria-expanded="false">
@@ -242,13 +246,15 @@ Author/source link: https://www.pixelbazaar.com/goodie/responsive-icons
 
 <div id="photo-viewer">
   <div id="photo-container">
-    <p id="photo-title"></p>
+    <div class="photo-info">
+      <span id="photo-title"></span>
+      <span id="photo-location" class="secondary"></span>
+      <span id="photo-year" class="secondary"></span>
+    </div>
     <img id="viewer-image" src="" alt="" />
-
-    <div id="photo-info">
-      <span id="photo-note"></span>
+    <div class="photo-info bottom">
+      <span id="photo-note" class="secondary"></span>
       <span id="photo-kind"></span>
-      <span id="photo-year"></span>
     </div>
   </div>
 </div>

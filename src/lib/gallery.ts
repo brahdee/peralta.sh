@@ -36,6 +36,7 @@ export function openPhoto(image: HTMLImageElement): void {
   const photoNote = document.getElementById("photo-note");
   const photoKind = document.getElementById("photo-kind");
   const photoYear = document.getElementById("photo-year");
+  const photoLocation = document.getElementById("photo-location");
 
   if (
     !viewer ||
@@ -43,7 +44,8 @@ export function openPhoto(image: HTMLImageElement): void {
     !photoTitle ||
     !photoNote ||
     !photoKind ||
-    !photoYear
+    !photoYear ||
+    !photoLocation
   ) return;
 
   const fullImageSrc = image.dataset.fullSrc ?? image.src;
@@ -54,8 +56,9 @@ export function openPhoto(image: HTMLImageElement): void {
   photoTitle.textContent = image.dataset.title || filename.replace(/\.[^.]+$/i, "");
   photoNote.innerHTML =
     '<span id="photo-note-prefix">Note:</span> ' +
-    (image.dataset.note?.trim() || "Nothing to say."); photoKind.textContent = image.dataset.kind?.toLowerCase() ?? "";
+    (image.dataset.note?.trim() || "Nothing to say."); photoKind.textContent = image.dataset.kind ?? "";
   photoYear.textContent = image.dataset.year ?? "";
+  photoLocation.textContent = image.dataset.location ?? "";
 
   viewer.classList.add("visible");
   document.body.style.overflow = "hidden";

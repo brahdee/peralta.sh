@@ -309,16 +309,23 @@ body {
 .gallery-grid {
   display: grid;
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--masonry-min-width, 500px)), 1fr)
+  );
+  column-gap: var(--masonry-gap, 2px);
+  row-gap: var(--masonry-gap, 2px);
+  align-items: start;
 }
 
 .gallery-grid .entry {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: block;
+  width: 100%;
+  position: relative;
   overflow: hidden;
   border: 1px solid black;
-  position: relative;
+  box-sizing: border-box;
+  margin: 0;
 }
 
 /* Scroll-based entry animations */
@@ -363,14 +370,14 @@ body {
 /* Gallery images */
 
 .gallery-grid img {
+  display: block;
   width: 100%;
-  height: 400px;
-  object-position: middle;
-  object-fit: cover;
+  height: auto;
+  object-position: center;
+  object-fit: contain;
   cursor: pointer;
-  flex-shrink: 0;
-  min-width: 100%;
-  min-height: 100%;
+  min-width: 0;
+  min-height: 0;
   z-index: 2;
 }
 
@@ -552,14 +559,7 @@ h2.year {
 }
 
 #photo-title {
-  width: 100%;
-  box-sizing: border-box;
-  margin: 0;
-  padding: 10px;
-  text-align: center;
   color: white;
-  font-family: monospace;
-  font-size: 14px;
 }
 
 #viewer-image {
@@ -571,7 +571,7 @@ h2.year {
   object-fit: contain;
 }
 
-#photo-info {
+.photo-info {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -579,16 +579,26 @@ h2.year {
   box-sizing: border-box;
   padding: 10px;
   gap: 6px;
-  color: rgb(102, 102, 102);
   font-family: monospace;
   font-size: 14px;
   pointer-events: none;
+}
+
+.photo-info.bottom {
   font-style: italic;
+}
+
+.photo-info .secondary {
+  color: rgb(124, 124, 124);
 }
 
 #photo-note-prefix {
   font-weight: bold;
   color: rgb(133, 133, 133);
+}
+
+#photo-note {
+  text-indent: 50.5px hanging;
 }
 
 #photo-note,
@@ -688,15 +698,6 @@ div.social a:hover {
 
   h2.year {
     margin-top: 150px;
-  }
-
-  .gallery-grid img {
-    max-height: 300px;
-  }
-
-  .gallery-grid {
-    grid-template-columns: none;
-    gap: 0;
   }
 
   #viewer-image {

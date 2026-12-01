@@ -35,7 +35,8 @@ export const load: PageServerLoad = async () => {
       {
         title: record.title,
         note: record.note ?? "",
-        kind: record.kind
+        kind: record.kind,
+        location: record.location
       }
     ])
   );
