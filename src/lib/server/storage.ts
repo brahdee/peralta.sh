@@ -1,11 +1,7 @@
-import {
-  ListObjectsV2Command,
-  S3Client,
-} from '@aws-sdk/client-s3';
-import { R2_ACCESS_KEY, R2_SECRET_KEY, R2_URL } from '$app/env/private';
+import { ListObjectsV2Command } from "@aws-sdk/client-s3";
 
-const CDN_URL = process.env.CDN_ROOT_URL?.trim() || "https://cdn.peralta.sh";
-const BUCKET = process.env.R2_BUCKET_NAME?.trim() || "easternmind-storage";
+import { CDN_ROOT_URL, R2_BUCKET_NAME } from "$app/env/private";
+import { getS3Client } from "./bucket";
 
 export type Year = {
   readonly year: number;
@@ -17,71 +13,70 @@ type Albums = {
   readonly film: string[];
 };
 
-let s3: S3Client | undefined;
-let photoObjects: Promise<Year[]> | undefined;
-
-function getS3Client(): S3Client {
-  if (s3) return s3;
-
-  const accessKeyId = R2_ACCESS_KEY;
-  const secretAccessKey = R2_SECRET_KEY;
-  const endpoint = R2_URL;
-
-  if (!accessKeyId || !secretAccessKey || !endpoint) {
-    throw new Error('R2_ACCESS_KEY, R2_SECRET_KEY, and R2_URL must be set.');
-  }
-
-  s3 = new S3Client({
-    region: 'auto',
-    endpoint,
-    credentials: {
-      accessKeyId,
-      secretAccessKey,
-    },
-  });
-
-  return s3;
-}
-
 async function getFiles(prefix: string): Promise<string[]> {
   const files: string[] = [];
+  let continuationToken: string | undefined;
 
-  const response = await getS3Client().send(
-    new ListObjectsV2Command({
-      Bucket: BUCKET,
-      Prefix: prefix,
-    }),
-  );
+  do {
+    const response = await getS3Client().send(
+      new ListObjectsV2Command({
+        Bucket: R2_BUCKET_NAME,
+        Prefix: prefix,
+        ContinuationToken: continuationToken,
+      })
+    );
 
-  response.Contents?.forEach((file) => {
-    if (file.Key && !file.Key.endsWith('/')) {
-      files.push(`${CDN_URL}/${file.Key}`);
+    for (const file of response.Contents ?? []) {
+      if (file.Key && !file.Key.endsWith("/")) {
+        files.push(
+          `${CDN_ROOT_URL.replace(/\/+$/, "")}/${file.Key}`
+        );
+      }
     }
-  });
+
+    continuationToken = response.IsTruncated
+      ? response.NextContinuationToken
+      : undefined;
+
+  } while (continuationToken);
 
   return files;
 }
 
 async function getPhotos(): Promise<Year[]> {
   const years: Year[] = [];
+  const prefixes: string[] = [];
 
-  const thumbnailStorage = await getS3Client().send(
-    new ListObjectsV2Command({
-      Bucket: BUCKET,
-      Delimiter: '/',
-    }),
-  );
+  let continuationToken: string | undefined;
 
-  for (const folder of thumbnailStorage.CommonPrefixes ?? []) {
-    const prefix = folder.Prefix;
+  do {
+    const response = await getS3Client().send(
+      new ListObjectsV2Command({
+        Bucket: R2_BUCKET_NAME,
+        Delimiter: "/",
+        ContinuationToken: continuationToken,
+      })
+    );
 
-    if (!prefix) continue;
+    for (const folder of response.CommonPrefixes ?? []) {
+      if (folder.Prefix) {
+        prefixes.push(folder.Prefix);
+      }
+    }
 
-    const match = prefix.match(/^(\d+)\/$/);
+    continuationToken = response.IsTruncated
+      ? response.NextContinuationToken
+      : undefined;
+
+  } while (continuationToken);
+
+  for (const prefix of prefixes) {
+    const match = prefix.match(/^(\d{4})\/$/);
 
     if (!match) continue;
 
     const year = Number(match[1]);
+
     const [digital, film] = await Promise.all([
       getFiles(`${prefix}digital/`),
       getFiles(`${prefix}film/`),
@@ -96,10 +91,9 @@ async function getPhotos(): Promise<Year[]> {
     });
   }
 
-  return years.sort((a, b) => a.year - b.year);
+  return years.sort((a, b) => b.year - a.year);
 }
 
 export function getPhotoObjects(): Promise<Year[]> {
-  photoObjects ??= getPhotos();
-  return photoObjects;
+  return getPhotos();
 }

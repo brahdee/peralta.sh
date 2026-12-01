@@ -1,4 +1,3 @@
-
 export function openTab(tabId: string): void {
   const previousTab = document.querySelector('.active');
   const previousTabContent = document.querySelector('.shown');
@@ -29,25 +28,39 @@ export function openTab(tabId: string): void {
   }
 }
 
+
 export function openPhoto(image: HTMLImageElement): void {
   const viewer = document.getElementById("photo-viewer");
   const viewerImage = document.getElementById("viewer-image") as HTMLImageElement | null;
-  const photoName = document.getElementById("photo-name");
+  const photoTitle = document.getElementById("photo-title");
+  const photoNote = document.getElementById("photo-note");
+  const photoKind = document.getElementById("photo-kind");
   const photoYear = document.getElementById("photo-year");
 
-  if (!viewer || !viewerImage || !photoName || !photoYear) return;
+  if (
+    !viewer ||
+    !viewerImage ||
+    !photoTitle ||
+    !photoNote ||
+    !photoKind ||
+    !photoYear
+  ) return;
 
   const fullImageSrc = image.dataset.fullSrc ?? image.src;
   const url = new URL(fullImageSrc);
   const filename = decodeURIComponent(url.pathname.split("/").pop() ?? "");
 
   viewerImage.src = fullImageSrc;
-  photoName.textContent = `pic ${filename.replace(/\.[^.]+$/i, "")}`;
+  photoTitle.textContent = image.dataset.title || filename.replace(/\.[^.]+$/i, "");
+  photoNote.innerHTML =
+    '<span id="photo-note-prefix">Note:</span> ' +
+    (image.dataset.note?.trim() || "Nothing to say."); photoKind.textContent = image.dataset.kind?.toLowerCase() ?? "";
   photoYear.textContent = image.dataset.year ?? "";
 
   viewer.classList.add("visible");
   document.body.style.overflow = "hidden";
 }
+
 
 function closePhoto(): void {
   const viewer = document.getElementById('photo-viewer');
@@ -77,7 +90,6 @@ export function initGallery(): () => void {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       const element = entry.target as HTMLElement;
-
       element.classList.toggle('now-visible', entry.isIntersecting);
     }
   }, observerOptions);
@@ -126,7 +138,7 @@ export function initGallery(): () => void {
     const mainText = document.getElementById('main-text');
     const featured = document.getElementById('featured');
 
-    if (mainText && featured && !window.matchMedia("(max-width: 700px)").matches) {
+    if (mainText && featured && !window.matchMedia('(max-width: 700px)').matches) {
       mainText.style.opacity = String(1 - scrollTop / 300);
       featured.style.opacity = String(1 - scrollTop / 1000);
       mainText.style.transform = `translate(-50%, -${50 + scrollTop / 100}%)`;
@@ -139,36 +151,42 @@ export function initGallery(): () => void {
   window.addEventListener('scroll', handleScroll);
 
   const galleries = document.querySelectorAll<HTMLDivElement>('.gallery-grid');
-  const galleryToggle = document.querySelector<HTMLButtonElement>('#gallery-toggle');
+  const galleryToggleCleanups: (() => void)[] = [];
 
-  let collapseTimeout: ReturnType<typeof setTimeout> | undefined;
-  let expanded = false;
-  let previousScroll = 0;
+  galleries.forEach((gallery) => {
+    const toggleContainer = gallery.nextElementSibling as HTMLDivElement | null;
+    const toggleButton = toggleContainer?.querySelector<HTMLButtonElement>('.gallery-toggle');
 
-  if (galleries && galleryToggle) {
-    const entries = [...galleries].flatMap((gallery) =>
-      [...gallery.querySelectorAll<HTMLElement>('.entry')]
-    );
+    if (!toggleContainer || !toggleButton) return;
+
+    const year = gallery.dataset.year ?? 'photos';
+    const entries = [...gallery.querySelectorAll<HTMLElement>('.entry')];
     const visibleCount = 6;
-    const extraEntries = entries.slice(visibleCount, entries.length);
+    const extraEntries = entries.slice(visibleCount);
+
+    let collapseTimeout: ReturnType<typeof setTimeout> | undefined;
+    let expanded = false;
+    let previousScroll = 0;
 
     extraEntries.forEach((entry) => {
       entry.classList.add('gallery-hidden');
     });
 
     if (extraEntries.length === 0) {
-      galleryToggle.hidden = true;
+      toggleContainer.hidden = true;
+      return;
     }
 
-    galleryToggle.addEventListener('click', () => {
+    const handleToggle = (): void => {
       expanded = !expanded;
+
       if (collapseTimeout) clearTimeout(collapseTimeout);
 
-      galleryToggle.textContent = expanded
-        ? '↑ show fewer photos ↑'
-        : '↓ show all photos ↓';
+      toggleButton.textContent = expanded
+        ? `↑ show fewer ${year} ↑`
+        : `↓ view all ${year} ↓`;
 
-      galleryToggle.setAttribute('aria-expanded', String(expanded));
+      toggleButton.setAttribute('aria-expanded', String(expanded));
 
       if (expanded) {
         extraEntries.forEach((entry) => {
@@ -192,6 +210,7 @@ export function initGallery(): () => void {
           if (!expanded) {
             extraEntries.forEach((entry) => {
               entry.classList.add('gallery-hidden');
+              entry.classList.remove('gallery-fading-out');
             });
 
             window.scrollTo({
@@ -201,8 +220,15 @@ export function initGallery(): () => void {
           }
         }, 350);
       }
+    };
+
+    toggleButton.addEventListener('click', handleToggle);
+
+    galleryToggleCleanups.push(() => {
+      toggleButton.removeEventListener('click', handleToggle);
+      if (collapseTimeout) clearTimeout(collapseTimeout);
     });
-  }
+  });
 
   return () => {
     observer.disconnect();
@@ -215,6 +241,6 @@ export function initGallery(): () => void {
     document.removeEventListener('keydown', handleKeydown);
     window.removeEventListener('scroll', handleScroll);
 
-    if (collapseTimeout) clearTimeout(collapseTimeout);
+    galleryToggleCleanups.forEach((cleanup) => cleanup());
   };
 }

@@ -6,7 +6,7 @@
   let { data }: { data: PageData } = $props();
 
   let headerImg: HTMLImageElement;
-  let featuredImg: HTMLImageElement;
+  let featuredImg: HTMLImageElement | undefined = $state();
 
   let imagesLoaded = $state(false);
 
@@ -15,7 +15,7 @@
   function init() {
     Promise.all([
       headerImg.decode().catch(() => {}),
-      featuredImg.decode().catch(() => {}),
+      featuredImg?.decode().catch(() => {}),
     ]).then(() => {
       imagesLoaded = true;
     });
@@ -77,28 +77,32 @@ Author/source link: https://www.pixelbazaar.com/goodie/responsive-icons
 <div id="gallery" class:loaded={imagesLoaded} class="shown">
   <div id="header-pic">
     <img
-      src={data.mainphoto}
+      src="https://cdn2.peralta.sh/photos-header-bg.webp"
       alt="header pic"
       loading="eager"
       fetchpriority="high"
       decoding="async"
       bind:this={headerImg}
     />
-    <div id="featured">
-      <div id="featured-info">
-        <p id="featured-extra">2026</p>
-        <p id="featured-title">Lighthouse</p>
-        <p id="featured-extra">Frankfurt, MI</p>
+    {#if data.featured}
+      <div id="featured">
+        <div id="featured-info">
+          <p id="featured-extra">{data.featured.year}</p>
+          <p id="featured-title">{data.featured.title}</p>
+          <p id="featured-extra">{data.featured.location}</p>
+        </div>
+
+        <div id="featured-sep"></div>
+
+        <img
+          src={data.featured.photo}
+          alt={data.featured.title}
+          loading="eager"
+          decoding="async"
+          bind:this={featuredImg}
+        />
       </div>
-      <div id="featured-sep"></div>
-      <img
-        src={data.featured}
-        alt="featured pic"
-        loading="eager"
-        decoding="async"
-        bind:this={featuredImg}
-      />
-    </div>
+    {/if}
     <div id="main-text">
       <div id="main-text-container">
         <svg aria-hidden="true" id="location-svg">
@@ -115,7 +119,7 @@ Author/source link: https://www.pixelbazaar.com/goodie/responsive-icons
   {#each data.photos as year}
     <h2 class="year">{year.year}</h2>
 
-    <div class="gallery-grid">
+    <div class="gallery-grid" data-year={year.year}>
       {#each year.albums.digital as photo}
         <div class="entry temp-hidden">
           <span class="image-placeholder">...</span>
@@ -125,8 +129,11 @@ Author/source link: https://www.pixelbazaar.com/goodie/responsive-icons
             src={getThumbnailUrl(photo)}
             data-full-src={photo}
             data-year={year.year}
+            data-title={data.photoInfo?.[photo]?.title || "Untitled"}
+            data-note={data.photoInfo?.[photo]?.note || ""}
+            data-kind={data.photoInfo?.[photo]?.kind || ""}
             onclick={handleOpenPhoto}
-            alt="pic"
+            alt={data.photoInfo?.[photo]?.title || "Photo"}
             loading="lazy"
             decoding="async"
           />
@@ -142,21 +149,24 @@ Author/source link: https://www.pixelbazaar.com/goodie/responsive-icons
             src={getThumbnailUrl(photo)}
             data-full-src={photo}
             data-year={year.year}
+            data-title={data.photoInfo?.[photo]?.title || "Untitled"}
+            data-note={data.photoInfo?.[photo]?.note || ""}
+            data-kind={data.photoInfo?.[photo]?.kind || ""}
             onclick={handleOpenPhoto}
-            alt="pic"
+            alt={data.photoInfo?.[photo]?.title || "Photo"}
             loading="lazy"
             decoding="async"
           />
         </div>
       {/each}
     </div>
-  {/each}
 
-  <div id="gallery-toggle-container">
-    <button id="gallery-toggle" type="button" aria-expanded="false">
-      ↓ show all photos ↓
-    </button>
-  </div>
+    <div class="gallery-toggle-container">
+      <button class="gallery-toggle" type="button" aria-expanded="false">
+        ↓ view all {year.year} ↓
+      </button>
+    </div>
+  {/each}
 </div>
 
 <div id="info" class="hidden">
@@ -232,10 +242,13 @@ Author/source link: https://www.pixelbazaar.com/goodie/responsive-icons
 
 <div id="photo-viewer">
   <div id="photo-container">
+    <p id="photo-title"></p>
+    <img id="viewer-image" src="" alt="" />
+
     <div id="photo-info">
-      <span id="photo-name"></span>
+      <span id="photo-note"></span>
+      <span id="photo-kind"></span>
       <span id="photo-year"></span>
     </div>
-    <img id="viewer-image" src="" alt="" />
   </div>
 </div>

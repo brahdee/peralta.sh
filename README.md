@@ -25,15 +25,13 @@ Set the environment variables used by the R2 and Spotify integrations:
 
 | Variable | Used for |
 | --- | --- |
-| `R2_URL`* | S3 Endpoint |
-| `R2_ACCESS_KEY`* | R2 access key |
-| `R2_SECRET_KEY`* | R2 secret key |
-| `R2_BUCKET_NAME`* | S3 bucket to use |
+| `R2_URL` | S3 Endpoint |
+| `R2_ACCESS_KEY` | R2 access key |
+| `R2_SECRET_KEY` | R2 secret key |
+| `R2_BUCKET_NAME` | S3 bucket to use |
 | `SPOTIFY_CLIENT_ID` | Spotify application client ID |
 | `SPOTIFY_CLIENT_SECRET` | Spotify application client secret |
 | `SPOTIFY_REFRESH_TOKEN` | Spotify refresh token |
-
-<sup>*info for the bucket containing "originals," or full-res photos, should be added with `R2_ORIG_*`</sup>
 
 Then start the development server with:
 

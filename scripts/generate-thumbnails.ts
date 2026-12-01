@@ -6,26 +6,15 @@ import {
     PutObjectCommand,
 } from "@aws-sdk/client-s3";
 
+import { R2_URL, R2_ACCESS_KEY, R2_BUCKET_NAME, R2_SECRET_KEY } from "$app/env/private";
 import sharp from "sharp";
-
-function getEnv(name: string): string {
-    const value = process.env[name];
-
-    if (!value) {
-        throw new Error(`Missing environment variable: ${name}`);
-    }
-
-    return value;
-}
-
-const BUCKET = process.env.R2_ORIG_BUCKET_NAME;
 
 const s3 = new S3Client({
     region: "auto",
-    endpoint: getEnv("R2_ORIG_URL"),
+    endpoint: R2_URL,
     credentials: {
-        accessKeyId: getEnv("R2_ORIG_ACCESS_KEY"),
-        secretAccessKey: getEnv("R2_ORIG_SECRET_KEY"),
+        accessKeyId: R2_ACCESS_KEY,
+        secretAccessKey: R2_SECRET_KEY,
     },
 });
 
@@ -37,7 +26,7 @@ async function generateThumbnails(): Promise<void> {
     do {
         const response = await s3.send(
             new ListObjectsV2Command({
-                Bucket: BUCKET,
+                Bucket: R2_BUCKET_NAME,
                 ContinuationToken: continuationToken,
             }),
         );
@@ -52,7 +41,7 @@ async function generateThumbnails(): Promise<void> {
 
             const original = await s3.send(
                 new GetObjectCommand({
-                    Bucket: BUCKET,
+                    Bucket: R2_BUCKET_NAME,
                     Key: key,
                 }),
             );
@@ -81,7 +70,7 @@ async function generateThumbnails(): Promise<void> {
 
             await s3.send(
                 new PutObjectCommand({
-                    Bucket: BUCKET,
+                    Bucket: R2_BUCKET_NAME,
                     Key: thumbnailKey,
                     Body: thumbnail,
                     ContentType: "image/webp",
